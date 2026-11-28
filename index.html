@@ -422,7 +422,8 @@ H.forEach(x=>{if(x.type=="cardio")return;const d=zDays(x.e||x.s);
 if(x.type=="foot"){set("Jambes",d==0?2:d==1?1:0,d);return}
 const gz=Object.assign({},x.g||{},x.z||{});
 Object.keys(gz).forEach(z=>{if(!(gz[z]>0))return;
-const v=z=="Jambes"?(d<=2?2:d==3?1:0):(d<=1?2:d==2?1:0);set(z,v,d)})});
+if(z.includes("·"))return;const n=gz[z],gen=d<=1?2:d==2?1:0;
+const v=z=="Jambes"?(d<=2?2:d==3?1:0):z=="Abdos"?0:z=="Épaules"?(d<=1?(n>=2?2:1):0):z=="Trapèzes"?(d<=1?1:0):z=="Avant-bras"?((gz["Avant-bras·n"]||1)<=1?(d<=1?1:0):gen):gen;set(z,v,d)})});
 return L}
 function zInfo(z,L){const o=L[z];if(!o)return{l:0,t:"Pas encore travaillé"};return{l:o.l,t:(o.d==0?"Travaillé aujourd'hui":o.d==1?"Travaillé hier":"Travaillé il y a "+o.d+" jours")+" · "+ZT[o.l]}}
 function bodyFig(){const L=zoneLv(),f=z=>{const i=zInfo(z,L);return`fill="${ZC[i.l]}" data-zn="${z}" data-zt="${ES(z+" : "+i.t)}"`};
@@ -682,7 +683,7 @@ el.innerHTML=`<div class="food"><div class="nm">🍽️ Objectif prise de masse 
 const DIPC={"Dips pecs":"Pecs","Dips triceps":"Triceps"};
 function catOf(n){if(DIPC[n])return DIPC[n];for(const c in DATA)if(DATA[c].some(e=>e[0]==n))return c;for(const c in S.custom)if((S.custom[c]||[]).includes(n))return c;return null}
 const ZX=[[/^Shrugs|^Farmer/i,"Trapèzes"],[/^Curl poignet/i,"Avant-bras"],[/^Farmer/i,"Avant-bras"]];
-function sZon(v){const m={};v.forEach(s=>{ZX.forEach(z=>{if(z[0].test(s.n))m[z[1]]=(m[z[1]]||0)+(+s.sets||0)})});return m}
+function sZon(v){const m={};v.forEach(s=>{ZX.forEach(z=>{if(z[0].test(s.n)){m[z[1]]=(m[z[1]]||0)+(+s.sets||0);if(z[1]=="Avant-bras")m["Avant-bras·n"]=(m["Avant-bras·n"]||0)+1}})});return m}
 function sGrp(v){const m={};v.forEach(s=>{const c=catOf(s.n);if(c&&c!="Autre")m[c]=(m[c]||0)+(+s.sets||0)});return m}
 function sTitle(v){const m={};v.forEach(s=>{const c=catOf(s.n);if(!c||c=="Autre")return;m[c]=m[c]||[0,0];m[c][0]++;m[c][1]+=s.sets});const k=Object.keys(m).sort((a,b)=>m[b][0]-m[a][0]||m[b][1]-m[a][1]).slice(0,3);if(!k.length)return"Muscu";const l=k.map((x,i)=>i?x.toLowerCase():x);return l.length>1?l.slice(0,-1).join(", ")+" et "+l[l.length-1]:l[0]}
 function autoLog(){
