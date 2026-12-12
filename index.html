@@ -53,6 +53,10 @@ h1{font-size:24px;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
 .rp{appearance:none;-webkit-appearance:none;border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:999px;padding:0 14px;height:44px;font:inherit;font-weight:700;text-align:center;min-width:64px}
 .chok{flex:none;width:44px;height:44px;border-radius:50%;border:0;font-size:20px;font-weight:800;color:#1a1306;background:linear-gradient(135deg,#ffe08a,#b8820e);cursor:pointer}
 .chx.saved{border-color:var(--ac)}.chc{margin-top:16px}
+#chw:not(.q) [data-t]{display:none}#chw[data-tab="push"]:not(.q) [data-t="push"],#chw[data-tab="pull"]:not(.q) [data-t="pull"],#chw[data-tab="leg"]:not(.q) [data-t="leg"],#chw[data-tab="aut"]:not(.q) [data-t="aut"]{display:block}
+.chtabs{margin:4px 0 10px}.chh{display:flex;justify-content:space-between;align-items:center;gap:8px}.chh .nm{min-width:0}
+.chv{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:4px}.chv b{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--ac)}.chv b small{font-size:13px;font-weight:600}.chv span{font-size:14px;color:var(--tx)}.chv em{font-style:normal;font-size:12px;color:var(--mu);margin-left:auto}
+.chd{font-size:12px!important;font-weight:700;padding:2px 8px;border-radius:99px}.chd.up{color:var(--ok)!important;background:rgba(22,163,74,.12)}.chd.dn{color:#dc2626!important;background:rgba(220,38,38,.1)}
 .hd{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;color:var(--mu);font-size:20px;font-weight:800;letter-spacing:-3px;padding:6px 10px 6px 2px;align-self:center;line-height:1}
 .ex.drag{position:relative;z-index:10;border-color:var(--ac);box-shadow:0 14px 34px rgba(0,0,0,.42)}
 .pg{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.fm{display:flex;flex-direction:column;gap:10px}.fm label{font-size:13px;color:var(--mu);display:flex;flex-direction:column;gap:4px;min-width:0}.fm .in,.pg .in{width:100%;min-width:0;box-sizing:border-box}details.cfd summary::-webkit-details-marker{display:none}.pg label{font-size:13px;color:var(--mu);display:flex;flex-direction:column;gap:4px}
@@ -173,8 +177,8 @@ summary.btn{display:flex;align-items:center;justify-content:center}
 </div>
 <script>
 const DATA={
-"Pecs":[["Développé couché barre","Le classique, base de la force"],["Développé couché haltères","Amplitude + travail de chaque bras"],["Développé incliné haltères","Haut des pecs"],["Dips pecs","Penché en avant, poids du corps"],["Dips triceps","Buste droit, poids du corps"],["Écarté poulie vis-à-vis","Étirement + contraction"],["Pompes lestées","Finisher"]],
-"Triceps":[["Barre au front","Masse du triceps"],["Extension poulie corde","Isolation"],["Kickback poulie","Contraction en fin de mouvement"],["Dips pecs","Penché en avant, poids du corps"],["Dips triceps","Buste droit, poids du corps"],["Extension nuque haltère","Chef long"]],
+"Pecs":[["Développé couché barre","Le classique, base de la force"],["Développé couché haltères","Amplitude + travail de chaque bras"],["Développé incliné haltères","Haut des pecs"],["Dips pecs","Penché en avant, poids du corps"],["Écarté poulie vis-à-vis","Étirement + contraction"],["Pompes lestées","Finisher"]],
+"Triceps":[["Barre au front","Masse du triceps"],["Extension poulie corde","Isolation"],["Kickback poulie","Contraction en fin de mouvement"],["Dips triceps","Buste droit, poids du corps"],["Extension nuque haltère","Chef long"]],
 "Épaules":[["Développé militaire haltères","Force globale des épaules"],["Élévations latérales","Largeur d'épaules"],["Élévations latérales poulie","Tension constante"],["Oiseau","Arrière d'épaule"],["Arnold press","Mobilité + volume"],["Face pull","Santé des épaules"]],
 "Dos":[["Tractions","Le roi du dos"],["Pull-over poulie bras tendus","Étirement et contraction du grand dorsal"],["Rowing Meadows","Épaisseur, unilatéral à la barre"],["Rowing Yates","Rowing buste redressé, haut du dos"],["Tirage unilatéral poulie","Amplitude, un bras à la fois"],["Rowing barre","Épaisseur"],["Tirage vertical","Largeur"],["Tirage bûcheron","Un bras à la fois, coude vers la hanche"],["Tirage horizontal simple","Contrôle"]],
 "Biceps":[["Curl barre EZ","Masse"],["Spider curl","Isolation, buste sur banc incliné"],["Bayesian curl poulie","Tension constante, bras en arrière"],["Curl concentré","Pic de contraction"],["Curl barre banc inversé","Isolation, buste calé sur le banc"],["Curl marteau","Brachial + avant-bras"],["Curl incliné haltères","Gros étirement"],["Curl pupitre","Isolation stricte"]],
@@ -521,7 +525,7 @@ if(!ref)return"Première valeur enregistrée, la progression apparaîtra à la p
 const p=Math.round((la.kg-ref.kg)/ref.kg*1000)/10;
 return`<b style="color:${p>=0?"var(--ok)":"#dc2626"}">${p>=0?"+":""}${p} %</b> ${lab} (${ref.kg} → ${la.kg} kg)`}
 /* CHARGES : liste rapide */
-const BW=new Set(["Tractions","Dips pecs","Dips triceps"]),CH_ORDER=["Pecs","Triceps","Épaules","Autre","Dos","Biceps","Jambes"],RPS=[5,6,8,10,12,15,20];
+const BW=new Set(["Tractions","Dips pecs","Dips triceps"]),CH_ORDER=["Pecs","Triceps","Épaules","Dos","Biceps","Jambes","Autre"],CHT={Pecs:"push",Triceps:"push","Épaules":"push",Dos:"pull",Biceps:"pull",Jambes:"leg",Autre:"aut",old:"aut"},RPS=[5,6,8,10,12,15,20];
 let CHLIST=[];
 const dv=(n,f)=>{const d=S.chDraft&&S.chDraft[n];return d&&d[f]!==undefined?ES(String(d[f])):""};
 const repsOf=n=>(S.reps&&S.reps[n])||(/^Développé militaire/i.test(n)?12:/^Élévations latérales/i.test(n)?15:8);
@@ -535,16 +539,21 @@ function progBW(L){const la=L[L.length-1],f=L[0];if(L.length<2)return"Première 
 function chHist(n,L){const k="ch|"+n;return(OPEN[k]?`<div class="nt" style="margin-top:8px">${BW.has(n)?progBW(L):prog(L)}</div>`+L.slice().reverse().map(x=>`<div class="fr"><div class="nt">${fd(x.ts)} · ${fmtE(x)}</div><button class="sm" data-delent="${ES(k)}" data-ts="${x.ts}">🗑</button></div>`).join(""):"")}
 function chList(){
 CHLIST=[];const seen=new Set();
-let h=`<div class="sh">Suivi des charges</div><div class="ex"><input class="in" id="cfq" type="search" placeholder="🔍 Filtrer la liste" style="width:100%"><div class="nt" style="margin-top:6px">Tape ta charge, choisis les répétitions et touche ✓. Pour les tractions et les dips : tes répétitions, et le lest si tu en as un.</div></div>`;
+const tb=S.chTab||"push";
+let h=`<div class="sh">Suivi des charges</div><div class="ntabs chtabs">${[["push","Push"],["pull","Pull"],["leg","Jambes"],["aut","Autre"]].map(t=>`<button data-cht="${t[0]}" class="${tb==t[0]?"on":""}">${t[1]}</button>`).join("")}</div><input class="in" id="cfq" type="search" placeholder="🔍 Chercher dans tous les exercices" style="width:100%;margin-bottom:4px"><div id="chw" data-tab="${tb}">`;
 CH_ORDER.forEach(c=>{if(!DATA[c])return;
 const names=DATA[c].map(e=>e[0]).concat(S.custom[c]||[]).filter(n=>{if(seen.has(n)||(DIPC[n]&&DIPC[n]!=c))return false;seen.add(n);return true});
 if(!names.length)return;
-h+=`<div class="sh chc" data-c="${c}">${c}</div>`+names.map(n=>{const i=CHLIST.push(n)-1,L=S.ch[n]||[],la=L[L.length-1],bw=BW.has(n),op=OPEN["ch|"+n],r=repsOf(n);
-return`<div class="ex chx${JUSTCH==n?" saved":""}" data-n="${ES(norm(n))}" data-c="${c}"><div class="top"><div style="flex:1;min-width:0"><div class="nm">${ES(n)}</div><div class="nt">${chLast(L)}</div></div><button class="btn" data-hist="${ES("ch|"+n)}">${op?"Masquer":"Historique"}</button></div>
+h+=`<div class="sh chc" data-c="${c}" data-t="${CHT[c]}">${c}</div>`+names.map(n=>{const i=CHLIST.push(n)-1,L=S.ch[n]||[],la=L[L.length-1],bw=BW.has(n),op=OPEN["ch|"+n],r=repsOf(n);
+return`<div class="ex chx${JUSTCH==n?" saved":""}" data-n="${ES(norm(n))}" data-c="${c}" data-t="${CHT[c]}">${chTop(n,L,op)}
 <div class="chf">`+(bw?`<label>Répétitions<input class="in" id="chk_${i}" data-chin="${i}" data-f="a" type="number" inputmode="numeric" value="${dv(n,"a")}" placeholder="${la?la.reps:""}"></label><label>Lesté (kg)<input class="in" id="chl_${i}" data-chin="${i}" data-f="b" type="number" inputmode="decimal" step="0.5" value="${dv(n,"b")}" placeholder="${la&&la.kg>0?la.kg:"0"}"></label>`:`<label>Charge (kg)<input class="in" id="chk_${i}" data-chin="${i}" data-f="a" type="number" inputmode="decimal" step="0.5" value="${dv(n,"a")}" placeholder="${la?la.kg:""}"></label><select class="rp" id="chr_${i}" data-rp="${i}" aria-label="Répétitions">${RPS.map(v=>`<option value="${v}"${v==r?" selected":""}>x${v}</option>`).join("")}</select>`)+`<button class="chok" data-chok="${i}" aria-label="Enregistrer">✓</button></div>${chHist(n,L)}</div>`}).join("")});
 const old=Object.keys(S.ch).filter(n=>!seen.has(n)&&!/^(Abdos|Cardio)$/.test(catOf(n)||""));
-if(old.length)h+=`<div class="sh chc" data-c="old">Anciens exercices</div>`+old.map(n=>`<div class="ex chx" data-n="${ES(norm(n))}" data-c="old"><div class="top"><div style="flex:1;min-width:0"><div class="nm">${ES(n)}</div><div class="nt">${chLast(S.ch[n])}</div></div><button class="btn" data-hist="${ES("ch|"+n)}">${OPEN["ch|"+n]?"Masquer":"Historique"}</button></div>${chHist(n,S.ch[n])}</div>`).join("");
-JUSTCH=null;return h}
+if(old.length)h+=`<div class="sh chc" data-c="old" data-t="aut">Anciens exercices</div>`+old.map(n=>`<div class="ex chx" data-n="${ES(norm(n))}" data-c="old" data-t="aut">${chTop(n,S.ch[n],OPEN["ch|"+n])}${chHist(n,S.ch[n])}</div>`).join("");
+JUSTCH=null;return h+`</div>`}
+function chTop(n,L,op){const la=L&&L[L.length-1],pr=L&&L[L.length-2];let d="";
+if(la&&pr){const v=la.bw?la.reps-pr.reps:la.kg-pr.kg;if(v)d=`<span class="chd ${v>0?"up":"dn"}">${v>0?"▲ +":"▼ "}${nf(v)}${la.bw?" rép.":" kg"}</span>`}
+return`<div class="chh"><div class="nm">${ES(n)}</div>${la?`<button class="lnk" style="margin:0" data-hist="${ES("ch|"+n)}">${op?"Masquer":"Historique"}</button>`:""}</div>
+<div class="chv">${la?`<b>${la.bw?la.reps+"<small> rép.</small>":nf(la.kg)+"<small> kg</small>"}</b><span>${la.bw?(la.kg>0?"lesté +"+nf(la.kg)+" kg":"poids du corps"):(la.reps?"× "+la.reps:"")}</span>${d}<em>${agoD(la.ts)}</em>`:`<span class="nt" style="margin:0">Pas encore de valeur</span>`}</div>`}
 let JUSTCH=null;
 function chView(kind){
 if(kind=="ch")return chList();
@@ -738,6 +747,7 @@ if(!(km>0)||!(sec>0)){alert("Entre une distance et une durée.");return}
 const n=Date.now();S.hist.push({id:"c"+n,type:"cardio",ty:S.cty||"course",s:n-sec*1000,e:n,dur:sec,km:Math.round(km*100)/100});S.cd=0}
 else if(D.delh){if(!confirm("Supprimer cette entrée du suivi ?"))return;S.hist=S.hist.filter(x=>x.id!=D.delh)}
 else if(D.pick){PK[D.kind]=D.pick}
+else if(D.cht){S.chTab=D.cht;save();const w=$("chw");if(w)w.dataset.tab=D.cht;document.querySelectorAll("[data-cht]").forEach(b=>b.classList.toggle("on",b.dataset.cht==D.cht));return}
 else if(D.chok!==undefined){const n=CHLIST[+D.chok],bw=BW.has(n),i=D.chok,v=parseFloat($("chk_"+i).value);
 if(bw){const lest=parseFloat(($("chl_"+i)||{}).value)||0;if(!(v>0)){alert("Note tes répétitions.");return}(S.ch[n]=S.ch[n]||[]).push({ts:Date.now(),kg:lest,reps:Math.round(v),bw:1})}
 else{const r=parseInt($("chr_"+i).value)||8;if(!(v>0)){alert("Note ta charge en kg.");return}(S.ch[n]=S.ch[n]||[]).push({ts:Date.now(),kg:v,reps:r})}
@@ -797,7 +807,7 @@ if(e.target.id=="bcf"){st("Lecture du code-barres…");try{await lookup(await re
 document.addEventListener("input",e=>{
 if(e.target.id=="fq"){FQ=e.target.value;FSEL=-1;$("fres").innerHTML=fRes();$("fpanw").innerHTML="";return}
 if(e.target.dataset&&e.target.dataset.chin!==undefined&&e.target.dataset.f){const n=CHLIST[+e.target.dataset.chin];if(n){S.chDraft=S.chDraft||{};(S.chDraft[n]=S.chDraft[n]||{})[e.target.dataset.f]=e.target.value;if(!e.target.value){delete S.chDraft[n][e.target.dataset.f];if(!Object.keys(S.chDraft[n]).length)delete S.chDraft[n]}save()}return}
-if(e.target.id=="cfq"){const q=norm(e.target.value.trim());document.querySelectorAll(".chx").forEach(c=>{c.style.display=!q||c.dataset.n.includes(q)?"":"none"});document.querySelectorAll(".chc").forEach(h=>{const any=[...document.querySelectorAll('.chx[data-c="'+h.dataset.c+'"]')].some(c=>c.style.display!="none");h.style.display=any?"":"none"});return}
+if(e.target.id=="cfq"){const q=norm(e.target.value.trim());const w=$("chw");if(w)w.classList.toggle("q",!!q);document.querySelectorAll(".chx").forEach(c=>{c.style.display=!q||c.dataset.n.includes(q)?"":"none"});document.querySelectorAll(".chc").forEach(h=>{const any=[...document.querySelectorAll('.chx[data-c="'+h.dataset.c+'"]')].some(c=>c.style.display!="none");h.style.display=!q||any?"":"none"});return}
 if(e.target.id=="cq"){$("cres").innerHTML=cres(e.target.dataset.kind,e.target.value);return}
 if(e.target.dataset&&e.target.dataset.m){const[i,f]=e.target.dataset.m.split("|");{const x=MEAL[+i];x[f]=f=="n"?e.target.value:parseFloat(e.target.value)||0;
 if(f=="g"){if(x.g0>0){x.k=Math.round(x.k0*x.g/x.g0);x.p=Math.round(x.p0*x.g/x.g0*10)/10;const lk=document.querySelector('[data-m="'+i+'|k"]'),lp=document.querySelector('[data-m="'+i+'|p"]');if(lk)lk.value=x.k;if(lp)lp.value=x.p}}
